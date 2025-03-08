@@ -12,7 +12,7 @@ COLLECTION_NAME = "AUIChatVectoreCol"
 # Connect to Qdrant
 qdrant_client = QdrantClient(
     host=QDRANT_HOST,
-    api_key=#API TOKEN,
+    #api_key="REDACTED_QDRANT_API_KEY",
     https=True
 )
 
