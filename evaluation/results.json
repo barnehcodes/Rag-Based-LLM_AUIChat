@@ -1,0 +1,32 @@
+{
+  "retrieval": {
+    "Dense (BGE-small)": {
+      "hit@1": 0.7,
+      "hit@3": 0.9,
+      "hit@5": 0.95,
+      "mrr": 0.8041666666666666
+    },
+    "Sparse (BM25)": {
+      "hit@1": 0.45,
+      "hit@3": 0.6,
+      "hit@5": 0.75,
+      "mrr": 0.5375
+    },
+    "Hybrid, equal-weight RRF": {
+      "hit@1": 0.7,
+      "hit@3": 0.85,
+      "hit@5": 0.9,
+      "mrr": 0.7791666666666667
+    },
+    "Hybrid, weighted RRF (default)": {
+      "hit@1": 0.75,
+      "hit@3": 0.9,
+      "hit@5": 0.95,
+      "mrr": 0.8266666666666668
+    }
+  },
+  "answers": {
+    "answers_with_citations": 1.0,
+    "out_of_scope_declined": 1.0
+  }
+}

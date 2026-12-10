@@ -1,0 +1,37 @@
+[project]
+name = "auichat"
+version = "2.0.0"
+description = "RAG assistant for Al Akhawayn University student questions, built on Qdrant hybrid search"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "qdrant-client[fastembed]>=1.20",
+    "google-genai>=3.9",
+    "pydantic-settings>=2.16",
+    "pypdf>=7.3",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.167", "uvicorn[standard]>=0.56"]
+pipeline = ["zenml[local]>=0.99"]
+dev = ["auichat[api]", "pytest>=9.2", "httpx>=0.29", "ruff>=0.17"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["auichat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["notebooks", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
