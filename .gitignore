@@ -1,38 +1,32 @@
-# Python bytecode
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Distribution / packaging
-dist/
-build/
 *.egg-info/
-
-# Environment
+.venv/
 venv/
-.env/
+.pytest_cache/
+.ruff_cache/
 
-# Large model files
-*.safetensors
-*.bin
-*.gguf
-*.onnx
-*.pkl
+# Node
+node_modules/
+dist/
 
-# Specific model directories to ignore
-rag_based_llm_auichat/src/auichat-smollm-360m/model/
-**/model-0000*.safetensors
-
-# MLflow artifacts that may be large
-mlruns/*/artifacts/
-**/mlruns/**/artifacts/
-
-# Notebooks checkpoints
+# Notebooks
 .ipynb_checkpoints/
 
-# Local storage
-storage/*.json
+# Pipeline / experiment outputs
+data/processed/
+mlruns/
+mlartifacts/
+.zen/
+*.pkl
 
-# Other potentially large files
-*.parquet
-*.db
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
