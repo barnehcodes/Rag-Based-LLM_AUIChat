@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Box, useTheme } from '@mui/material';
 import * as THREE from 'three';
-import GLOBE from 'vanta/dist/vanta.globe.min';
+import GLOBE from 'vanta/src/vanta.globe.js';
 
 // Animated globe background (Vanta.js), bundled with the app's own three.js
 // instead of loading scripts from a CDN at runtime.
