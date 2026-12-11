@@ -46,6 +46,8 @@ sudo tailscale funnel --bg 8000
 tailscale funnel status   # shows the public https://<machine>.<tailnet>.ts.net URL
 ```
 
+Funnel can only use ports 443, 8443 and 10000, and a port can't be private (`tailscale serve`) and public at the same time; the last command wins. If the machine already serves something on 443, check `tailscale serve status` first and use a free port instead, for example `sudo tailscale funnel --bg --https=8443 8000`. The URL then ends in `:8443`.
+
 The first time, Tailscale asks you to enable HTTPS certificates and Funnel for the tailnet in the admin console. Funnel terminates TLS on the machine itself and hides its IP address. To stop exposing the API, run `sudo tailscale funnel --https=443 off`.
 
 The API trusts the `X-Forwarded-For` header from Funnel for per-IP rate limiting (`RATE_LIMIT_PER_MINUTE`, default 10). That's safe only because the port is bound to localhost. Don't publish port 8000 any other way.
