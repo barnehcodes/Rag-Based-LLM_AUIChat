@@ -4,7 +4,7 @@ A question-answering assistant for students at Al Akhawayn University (AUI). Ask
 
 It is a retrieval-augmented generation (RAG) app: documents are indexed in **Qdrant** with both dense and sparse (BM25) vectors, questions are matched with hybrid search, and **Gemini** writes the answer from the retrieved passages only.
 
-**Live demo:** _coming soon_
+**Live demo:** [auichat.netlify.app](https://auichat.netlify.app). The backend runs on a home server, so it is occasionally offline.
 
 ## How it works
 

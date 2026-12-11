@@ -2,7 +2,8 @@ import pytest
 from google.genai import errors
 
 from auichat.config import get_settings
-from auichat.rag import NO_CONTEXT_ANSWER, Answerer, build_prompt, cited_sources
+from auichat.rag import NO_CONTEXT_ANSWER, Answerer, build_prompt, renumber_citations
+from auichat.store import Hit
 from tests.conftest import HITS, FakeStore, fake_genai_client
 
 
@@ -17,10 +18,22 @@ def test_build_prompt_numbers_passages_with_source_and_page():
     assert prompt.endswith("Question: Who can apply?")
 
 
-def test_cited_sources_keeps_only_cited_passages_in_order():
-    assert cited_sources("See [2] and [1][2].", HITS) == [HITS[1], HITS[0]]
-    assert cited_sources("No citations here.", HITS) == []
-    assert cited_sources("Bad ref [7].", HITS) == []
+def test_renumber_citations_matches_returned_sources():
+    text, sources = renumber_citations("See [2] and [1][2].", HITS)
+    assert sources == [HITS[1], HITS[0]]
+    assert text == "See [1] and [2][1]."
+
+
+def test_renumber_citations_merges_passages_from_the_same_page():
+    same_page = [HITS[0], Hit(text="More PiP text.", source="PiP 24-25", page=1, score=0.4), HITS[1]]
+    text, sources = renumber_citations("Recent graduates only [1][2]. Confidential [3].", same_page)
+    assert text == "Recent graduates only [1]. Confidential [2]."
+    assert sources == [HITS[0], HITS[1]]
+
+
+def test_renumber_citations_drops_invalid_references():
+    assert renumber_citations("No citations here.", HITS) == ("No citations here.", [])
+    assert renumber_citations("Bad ref[7].", HITS) == ("Bad ref.", [])
 
 
 def test_answer_returns_text_and_cited_sources():

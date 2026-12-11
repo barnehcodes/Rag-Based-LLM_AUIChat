@@ -44,10 +44,29 @@ def build_prompt(question: str, hits: list[Hit]) -> str:
     return f"Context passages:\n\n{passages}\n\nQuestion: {question}"
 
 
-def cited_sources(text: str, hits: list[Hit]) -> list[Hit]:
-    """Keep only the passages the answer actually cites, in citation order."""
-    cited = dict.fromkeys(int(n) for n in CITATION.findall(text))
-    return [hits[n - 1] for n in cited if 1 <= n <= len(hits)]
+def renumber_citations(text: str, hits: list[Hit]) -> tuple[str, list[Hit]]:
+    """Keep only the passages the answer cites and renumber the citations to match.
+
+    Passages from the same page are merged into one source, so "[4][5]" for two
+    chunks of one page becomes "[1]". Citations to passages that don't exist are dropped.
+    """
+    sources: list[Hit] = []
+    number_for_page: dict[tuple[str, int], int] = {}
+
+    def replace(match: re.Match) -> str:
+        n = int(match.group(1))
+        if not 1 <= n <= len(hits):
+            return ""
+        hit = hits[n - 1]
+        key = (hit.source, hit.page)
+        if key not in number_for_page:
+            sources.append(hit)
+            number_for_page[key] = len(sources)
+        return f"[{number_for_page[key]}]"
+
+    text = CITATION.sub(replace, text)
+    text = re.sub(r"(\[\d+\])(?:\1)+", r"\1", text)  # "[1][1]" -> "[1]"
+    return text, sources
 
 
 class Answerer:
@@ -64,7 +83,8 @@ class Answerer:
             return Answer(text=NO_CONTEXT_ANSWER, sources=[])
 
         text = self._generate(build_prompt(question, hits)) or NO_CONTEXT_ANSWER
-        return Answer(text=text, sources=cited_sources(text, hits))
+        text, sources = renumber_citations(text, hits)
+        return Answer(text=text, sources=sources)
 
     def _generate(self, prompt: str) -> str:
         config = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, temperature=0.2)
